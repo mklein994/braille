@@ -112,7 +112,7 @@ impl<const N: usize> Graphable<[Option<f64>; N]> for Columns {
                 if let Some(value) = side.transpose()?.map(|input_line_value| {
                     input_line_value
                         .into_iter()
-                        .map(|x| x.map(scale).unwrap_or_default())
+                        .map(|x| x.map_or_default(scale))
                         .collect::<Vec<_>>()
                         .try_into()
                         .unwrap()

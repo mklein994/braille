@@ -53,7 +53,7 @@ macro_rules! t {
             let input: Vec<_> = $gen.into_iter().map(|x| Some(f64::from(x))).collect();
             let (stdout, stderr) = get_output_from_numbers(&input, [$width.to_string()]);
             insta::assert_snapshot!(stdout);
-            assert!(stderr.is_empty());
+            assert_eq!(stderr, "");
         }
     };
 
@@ -70,7 +70,7 @@ macro_rules! t {
                 ],
             );
             insta::assert_snapshot!(stdout);
-            assert!(stderr.is_empty());
+            assert_eq!(stderr, "");
         }
     };
 
@@ -87,7 +87,7 @@ macro_rules! t {
                 ],
             );
             insta::assert_snapshot!(stdout);
-            assert!(stderr.is_empty());
+            assert_eq!(stderr, "");
         }
     };
 
@@ -104,7 +104,7 @@ macro_rules! t {
                 ],
             );
             insta::assert_snapshot!(stdout);
-            assert!(stderr.is_empty());
+            assert_eq!(stderr, "");
         }
     };
 
@@ -123,7 +123,7 @@ macro_rules! t {
                 ],
             );
             insta::assert_snapshot!(stdout);
-            assert!(stderr.is_empty());
+            assert_eq!(stderr, "");
         }
     };
 
@@ -142,7 +142,7 @@ macro_rules! t {
                 ],
             );
             insta::assert_snapshot!(stdout);
-            assert!(stderr.is_empty());
+            assert_eq!(stderr, "");
         }
     };
 }
@@ -270,7 +270,7 @@ fn thick_sine_wave() {
     let (stdout, stderr) = util::get_output_from_str(input, ["--per", "2", "4"]);
 
     insta::assert_snapshot!(stdout);
-    assert!(stderr.is_empty());
+    assert_eq!(stderr, "");
 }
 
 #[test]
@@ -295,7 +295,7 @@ fn hollow_sine_wave() {
     let (stdout, stderr) = util::get_output_from_str(input, ["--per", "2", "-s", "line", "4"]);
 
     insta::assert_snapshot!(stdout);
-    assert!(stderr.is_empty());
+    assert_eq!(stderr, "");
 }
 
 #[test]
@@ -320,7 +320,7 @@ fn thick_staircase() {
     let (stdout, stderr) = util::get_output_from_str(input, ["--per", "2", "4"]);
 
     insta::assert_snapshot!(stdout);
-    assert!(stderr.is_empty());
+    assert_eq!(stderr, "");
 }
 
 #[test]
@@ -330,7 +330,7 @@ fn braille_column_read_pairs_from_file() {
     let (stdout, stderr) = util::get_output(["-f", path, "-c", "--per", "2", "2"]);
 
     insta::assert_snapshot!(stdout);
-    assert!(stderr.is_empty());
+    assert_eq!(stderr, "");
 }
 
 #[test]
@@ -340,7 +340,7 @@ fn braille_line_line_style_all_negative() {
     let (stdout, stderr) = util::get_output(["-f", path, "-s", "line", "56"]);
 
     insta::assert_snapshot!(stdout);
-    assert!(stderr.is_empty());
+    assert_eq!(stderr, "");
 }
 
 #[test]
@@ -348,7 +348,7 @@ fn invalid_input_single() {
     let input = "hello";
     let (stdout, stderr) = util::get_output_from_str::<_, &[&str], _>(input, &[]);
     insta::assert_snapshot!(stderr);
-    assert!(stdout.is_empty());
+    assert_eq!(stdout, "");
 }
 
 #[test]
@@ -356,7 +356,7 @@ fn invalid_input_multiple() {
     let input = "1 hello";
     let (stdout, stderr) = util::get_output_from_str::<_, &[&str], _>(input, &["-p", "2"]);
     insta::assert_snapshot!(stderr);
-    assert!(stdout.is_empty());
+    assert_eq!(stdout, "");
 }
 
 #[test]
@@ -365,7 +365,7 @@ fn braille_columns_odd_number_of_values() {
 
     let (stdout, stderr) = util::get_output(["-f", path, "-c", "10"]);
     insta::assert_snapshot!(stdout);
-    assert!(stderr.is_empty());
+    assert_eq!(stderr, "");
 }
 
 #[test]

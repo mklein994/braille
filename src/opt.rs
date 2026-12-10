@@ -9,7 +9,7 @@ struct GraphRangeBound(Option<f64>);
 
 impl fmt::Display for GraphRangeBound {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.0.map(|x| x.to_string()).unwrap_or_default().fmt(f)
+        self.0.map_or_default(|x| x.to_string()).fmt(f)
     }
 }
 

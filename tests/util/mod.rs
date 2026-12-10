@@ -3,7 +3,7 @@ use std::process::{Command, Stdio};
 pub fn from_numbers(inputs: &[Option<f64>]) -> String {
     let lines = inputs
         .iter()
-        .map(|x| x.map(|value| value.to_string()).unwrap_or_default())
+        .map(|x| x.map_or_default(|value| value.to_string()))
         .collect::<Vec<_>>();
     lines.join("\n")
 }

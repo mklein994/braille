@@ -25,10 +25,7 @@ impl<const N: usize> Plot<N> {
             bits[value] = true;
         }
 
-        let inner: Vec<[bool; N]> = bits
-            .chunks_exact(N)
-            .map(|x| x.try_into().unwrap())
-            .collect();
+        let inner: Vec<[bool; N]> = bits.as_chunks::<N>().0.to_vec();
 
         Self { inner }
     }
@@ -129,7 +126,7 @@ mod tests {
                 let lines: Vec<_> = s.lines().skip(1).filter(|x| !x.is_empty()).collect();
                 assert!(lines.len() % 4 == 0, "actual len: {}", lines.len());
 
-                for block_line in lines.chunks_exact(4) {
+                for block_line in lines.as_chunks::<4>().0 {
                     let mut line = [vec![], vec![], vec![], vec![]];
                     for (i, row) in block_line.iter().enumerate() {
                         let pairs: Vec<_> = row
